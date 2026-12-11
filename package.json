@@ -1,0 +1,37 @@
+{
+  "name": "transit-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/ocr-assets.mjs",
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "prebuild": "node scripts/ocr-assets.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/service-worker.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node server/start.mjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/jpn": "^1.0.0",
+    "dexie": "^4.4.7",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "pdfjs-dist": "^5.7.284",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^6.0.1",
+    "tesseract.js-core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
